@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Élevage Canin</title>
+    <style>
+        /* --- Styles Généraux --- */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* --- En-tête (Header) --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background: #111827;
+            border-bottom: 1px solid #1f2937;
+        }
+
+        header h1 {
+            color: #f59e0b;
+            font-size: 1.8rem;
+            margin: 0;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* --- Section HÉROS (comme dans votre image) --- */
+        .dashboard-header-hero {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            /* Centrer horizontalement */
+            align-items: center;
+            /* Centrer verticalement */
+            height: 60vh;
+            /* Hauteur de 60% de l'écran */
+            background-image: url('images/6.jpg');
+            /* Image du Golden Retriever */
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+        }
+
+        /* Superposition sombre pour le contraste (l'overlay) */
+        .dashboard-header-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            /* Une ombre de 40% */
+            z-index: 1;
+        }
+
+        /* Conteneur du texte et des boutons (pour qu'il soit au-dessus de l'overlay) */
+        .dashboard-content-container {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+        }
+
+        .dashboard-content-container h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .dashboard-content-container .paw {
+            font-size: 2.5rem;
+            margin-right: 15px;
+        }
+
+        .dashboard-content-container p {
+            font-size: 1.2rem;
+            color: #ccc;
+            margin-bottom: 30px;
+        }
+
+        /* Boutons (modifiés pour ressembler à l'image) */
+        .btn {
+            background: #f59e0b;
+            color: #000;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            margin: 0 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            background: #fbbf24;
+        }
+
+        /* --- Section STATS --- */
+        .cards {
+            display: flex;
+            justify-content: space-around;
+            padding: 40px 20px;
+            background: #1f2937;
+        }
+
+        .card {
+            background: #111827;
+            padding: 20px;
+            border-radius: 10px;
+            width: 22%;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .card h3 {
+            font-size: 2.5rem;
+            margin: 5px 0;
+            color: #f59e0b;
+        }
+
+        .card p {
+            margin: 0;
+            color: #94a3b8;
+        }
+
+        /* --- Autres Sections --- */
+        .section {
+            padding: 40px;
+        }
+
+        .puppies {
+            display: flex;
+            gap: 20px;
+        }
+
+        .puppy {
+            background: #1f2937;
+            padding: 15px;
+            border-radius: 10px;
+            width: 30%;
+        }
+
+        .puppy img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px;
+            background: #111827;
+            border-top: 1px solid #1f2937;
+        }
+
+        .footer img {
+            width: 40%;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Edgard & Owen</h1>
+        <nav>
+            <a href="chiens.html">Chiens</a>
+            <a href="portees.html">Portées</a>
+            <a href="clients.html">Clients</a>
+            <a href="sante.html">Santé</a>
+            <a href="parametres.html">Paramètres</a>
+        </nav>
+        <button class="btn" onclick="openAddDialog()">+ Ajouter</button>
+    </header>
+
+    <section class="dashboard-header-hero">
+        <div class="dashboard-content-container">
+            <h2><span class="paw">🐾</span>Tableau de bord</h2>
+            <p>Gestion complète de votre élevage</p>
+            <button class="btn" onclick="window.location.href='chiens.html?action=ajouter'">Ajouter un chien</button>
+            <button class="btn" onclick="window.location.href='portees.html'">Voir portées</button>
+        </div>
+    </section>
+
+    <section class="cards">
+        <div class="card" onclick="showQuickList('chiens')" style="cursor:pointer">
+            🐕 <h3 id="count-chiens">0</h3>
+            <p>Chiens</p>
+        </div>
+        <div class="card" onclick="showQuickList('chiots')" style="cursor:pointer">
+            🐶 <h3 id="count-chiots">0</h3>
+            <p>Chiots</p>
+        </div>
+        <div class="card" onclick="showQuickList('portees')" style="cursor:pointer">
+            📅 <h3 id="count-portees">0</h3>
+            <p>Portées</p>
+        </div>
+        <div class="card" onclick="showQuickList('vaccins')" style="cursor:pointer">
+            💉 <h3 id="count-vaccins">0</h3>
+            <p>Vaccins</p>
+        </div>
+    </section>
+    
+    <div id="quick-list-container"
+        style="display:none; margin: 20px 40px; padding: 20px; background: #1e293b; border-radius: 10px; border: 1px solid #f59e0b;">
+        <h3 id="quick-list-title" style="color: #f59e0b; margin-top:0;"></h3>
+        <ul id="quick-list-content" style="list-style: none; padding: 0;"></ul>
+        <button class="btn" onclick="document.getElementById('quick-list-container').style.display='none'">Fermer</button>
+    </div>
+
+    <section class="section">
+        <h2>Chiots récents</h2>
+        <div class="puppies">
+            <div class="puppy">
+                <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e" />
+                <h3>Max</h3>
+                <p>Labrador - 2 mois</p>
+                <button class="btn">Voir</button>
+            </div>
+            <div class="puppy">
+                <img src="https://images.unsplash.com/photo-1574158622682-e40e69881006" />
+                <h3>Luna</h3>
+                <p>Berger - 1 mois</p>
+                <button class="btn">Voir</button>
+            </div>
+            <div class="puppy">
+                <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1" />
+                <h3>Rocky</h3>
+                <p>Doberman - 3 mois</p>
+                <button class="btn">Voir</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Alertes</h2>
+        <ul>
+            <li>⚠️ Chienne en chaleur</li>
+            <li>💉 Vaccin à faire</li>
+            <li>🐶 Chiots disponibles</li>
+        </ul>
+    </section>
+
+    <footer class="footer">
+        <div>
+            <h2>Le début d'une belle histoire</h2>
+            <p>Élevage Edgard & Owen</p>
+        </div>
+        <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a" />
+    </footer>
+
+    <script>
+        // Initialisation des données si elles n'existent pas
+        const initialData = {
+            chiens: 12,
+            chiots: 8,
+            portees: 3,
+            vaccins: 5
+        };
+
+        if (!localStorage.getItem('elevageData')) {
+            localStorage.setItem('elevageData', JSON.stringify(initialData));
+        }
+
+        // Fonction pour mettre à jour l'affichage
+        function updateDisplay() {
+            const data = JSON.parse(localStorage.getItem('elevageData'));
+
+            // On cible les éléments par leur position dans .cards
+            document.querySelector('.card:nth-child(1) h3').innerText = data.chiens;
+            document.querySelector('.card:nth-child(2) h3').innerText = data.chiots;
+            document.querySelector('.card:nth-child(3) h3').innerText = data.portees;
+            document.querySelector('.card:nth-child(4) h3').innerText = data.vaccins;
+        }
+
+        // Fonction pour ajouter une unité (ex: quand on clique sur + Chien)
+        function increment(key) {
+            let data = JSON.parse(localStorage.getItem('elevageData'));
+            data[key]++;
+            localStorage.setItem('elevageData', JSON.stringify(data));
+            updateDisplay();
+        }
+
+        // Lancer la mise à jour au chargement de la page
+        window.onload = updateDisplay;
+
+        // Fonction temporaire pour le bouton + Ajouter
+        function openAddDialog() {
+            alert("Ici, on ouvrira une fenêtre (dialogue) pour choisir ce qu'on veut ajouter (Chien, Portée, etc.).");
+        }
+    </script>
+    <script src="app.js"></script>
+</body>
+
+</html>

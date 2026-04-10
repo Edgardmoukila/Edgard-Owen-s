@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos Chiens - Edgard & Owen</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #fff;
+        }
+
+        /* Réutilisation du Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background: #111827;
+            border-bottom: 1px solid #1f2937;
+        }
+
+        header h1 {
+            color: #f59e0b;
+            margin: 0;
+        }
+
+        nav a {
+            margin: 0 10px;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .btn {
+            background: #f59e0b;
+            color: #000;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Section Titre et Filtres */
+        .page-header {
+            padding: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .filters button {
+            background: #1f2937;
+            color: white;
+            border: 1px solid #f59e0b;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        .filters button.active {
+            background: #f59e0b;
+            color: black;
+        }
+
+        /* Grille des Chiens */
+        .dog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 0 40px 40px 40px;
+        }
+
+        .dog-card {
+            background: #1f2937;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            border: 1px solid #334155;
+        }
+
+        .dog-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .dog-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .dog-info {
+            padding: 20px;
+        }
+
+        .dog-info h3 {
+            margin: 0 0 10px 0;
+            color: #f59e0b;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+            background: #334155;
+        }
+
+        .tag.male {
+            color: #60a5fa;
+        }
+
+        .tag.female {
+            color: #f472b6;
+        }
+
+        .footer {
+            padding: 40px;
+            background: #111827;
+            text-align: center;
+            border-top: 1px solid #1f2937;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Edgard & Owen</h1>
+        <nav>
+            <a href="index.html">Dashboard</a>
+            <a href="chiens.html" style="color: #f59e0b;">Chiens</a>
+            <a href="portees.html">Portées</a>
+            <a href="clients.html">Clients</a>
+        </nav>
+        <button class="btn">+ Ajouter un chien</button>
+    </header>
+
+    <div class="container">
+        <section id="formulaire-section"
+            style="background: #1e293b; padding: 30px; border-radius: 15px; margin-bottom: 40px; border: 1px solid #334155;">
+            <h2 style="color: #f59e0b; margin-top:0;">➕ Ajouter un nouveau reproducteur</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <input type="text" id="dogName" placeholder="Nom du chien" style="padding:10px; border-radius:5px;">
+                <input type="number" id="dogAge" placeholder="Âge" style="padding:10px; border-radius:5px;">
+    
+                <div style="display:flex; flex-direction:column; gap:5px;">
+                    <select id="dogRaceType" onchange="toggleRaceDetail()" style="padding:10px; border-radius:5px;">
+                        <option value="pure">Race pure</option>
+                        <option value="croise">Croisé</option>
+                    </select>
+                    <input type="text" id="dogRaceDetail" placeholder="Précisez la race ou le croisement"
+                        style="padding:10px; border-radius:5px;">
+                </div>
+    
+                <select id="dogGender" style="padding:10px; border-radius:5px;">
+                    <option value="Mâle">Mâle</option>
+                    <option value="Femelle">Femelle</option>
+                </select>
+    
+                <input type="text" id="dogWeight" placeholder="Poids (kg)" style="padding:10px; border-radius:5px;">
+    
+                <select id="dogHealth" style="padding:10px; border-radius:5px;">
+                    <option value="Vacciné">Vacciné</option>
+                    <option value="Non vacciné">Non vacciné</option>
+                </select>
+    
+                <textarea id="dogNote" placeholder="Note comportementale (facultatif)"
+                    style="grid-column: span 2; padding:10px; border-radius:5px;"></textarea>
+    
+                <input type="file" id="dogPhoto" accept="image/*" style="grid-column: span 2; color:white;">
+            </div>
+            <button class="btn" style="margin-top:20px; width:100%" onclick="processSaveDog()">Enregistrer le chien</button>
+        </section>
+    
+        <h2 style="color: #f59e0b;">🐕 Liste des reproducteurs</h2>
+        <section class="dog-grid" id="dogGrid"></section>
+    </div>
+
+    <footer class="footer">
+        <p>© 2026 Élevage Edgard & Owen - Système de Gestion Canin</p>
+    </footer>
+    <script src="app.js"></script>
+</body>
+
+</html>

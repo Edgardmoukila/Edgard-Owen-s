@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paramètres - Edgard & Owen</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #fff;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background: #111827;
+            border-bottom: 1px solid #1f2937;
+        }
+
+        header h1 {
+            color: #f59e0b;
+            margin: 0;
+        }
+
+        nav a {
+            margin: 0 10px;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .btn {
+            background: #f59e0b;
+            color: #000;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .container {
+            padding: 40px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h2 {
+            color: #f59e0b;
+            margin-bottom: 25px;
+        }
+
+        /* --- Mise en page du formulaire --- */
+        .settings-card {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #334155;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .danger-zone {
+            border: 1px solid #7f1d1d;
+            background: #450a0a;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .footer {
+            padding: 40px;
+            background: #111827;
+            text-align: center;
+            border-top: 1px solid #1f2937;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Edgard & Owen</h1>
+        <nav>
+            <a href="index.html">Dashboard</a>
+            <a href="chiens.html">Chiens</a>
+            <a href="portees.html">Portées</a>
+            <a href="clients.html">Clients</a>
+            <a href="sante.html">Santé</a>
+        </nav>
+        <button class="btn" onclick="saveSettings()">Enregistrer</button>
+    </header>
+
+    <div class="container">
+
+        <h2>⚙️ Paramètres de l'élevage</h2>
+
+        <div class="settings-card">
+            <h3>Informations Générales</h3>
+            <div class="form-group">
+                <label>Nom de l'élevage / Affixe</label>
+                <input type="text" value="Edgard & Owen">
+            </div>
+            <div class="form-row">
+                <div class="form-group" style="flex: 2;">
+                    <label>Responsable</label>
+                    <input type="text" value="Moukila Edgard Junior">
+                </div>
+                <div class="form-group" style="flex: 1;">
+                    <label>N° Siret / Capacité</label>
+                    <input type="text" placeholder="123 456 789">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Description de l'élevage</label>
+                <textarea
+                    rows="4">Passionné par les races de travail, notre élevage se concentre sur la santé et le caractère des Rottweilers et Bergers Allemands.</textarea>
+            </div>
+        </div>
+
+        <div class="settings-card">
+            <h3>Préférences d'affichage</h3>
+            <div class="form-row">
+                <div class="form-group" style="flex: 1;">
+                    <label>Unité de poids</label>
+                    <select>
+                        <option>Kilogrammes (kg)</option>
+                        <option>Livres (lbs)</option>
+                    </select>
+                </div>
+                <div class="form-group" style="flex: 1;">
+                    <label>Devise par défaut</label>
+                    <select>
+                        <option>Euro (€)</option>
+                        <option>Dollar ($)</option>
+                        <option>Franc CFA (FCFA)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="danger-zone">
+            <h3 style="margin-top:0">🔴 Zone Critique</h3>
+            <p style="font-size: 0.9rem;">Effacer toutes les données stockées dans le navigateur (LocalStorage).</p>
+            <button class="btn" style="background: #ef4444; color: white;" onclick="clearAllData()">Réinitialiser
+                l'application</button>
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        <p>© 2026 Élevage Edgard & Owen - Configuration</p>
+    </footer>
+
+    <script>
+        function saveSettings() {
+            alert("Paramètres enregistrés avec succès !");
+            // Ici on pourrait sauvegarder les données dans localStorage
+        }
+
+        function clearAllData() {
+            if (confirm("Es-tu sûr de vouloir effacer TOUTES tes données ? Cette action est irréversible.")) {
+                localStorage.clear();
+                alert("Données réinitialisées. Le site va redémarrer.");
+                window.location.href = "index.html";
+            }
+        }
+    </script>
+</body>
+
+</html>
